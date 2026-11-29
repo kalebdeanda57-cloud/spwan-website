@@ -1,1 +1,460 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPWAN | Minecraft SMP</title>
+<style>
+:root {
+  --bg:#09090d;
+  --panel:#15151d;
+  --red:#ed263b;
+  --gold:#ffbf45;
+  --text:#f7f7fa;
+  --muted:#a5a5b4;
+  --border:#30303c;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#101016ee;backdrop-filter:blur(12px);
+ border-bottom:1px solid var(--border);
+ padding:15px 5%;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:27px;font-weight:1000;color:var(--red);letter-spacing:3px}
+nav{display:flex;gap:9px;flex-wrap:wrap}
+button,a{cursor:pointer}
+nav button,.tab{
+ background:transparent;border:0;color:var(--text);
+ padding:10px 12px;border-radius:8px;font-weight:bold;
+}
+nav button:hover,.tab.active{background:var(--red);color:white}
+main{max-width:1150px;margin:auto;padding:25px 5% 70px}
+section{margin:30px 0;scroll-margin-top:100px}
+.hero{
+ min-height:370px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+ padding:50px 20px;border:1px solid #64212a;
+ border-radius:20px;
+ background:radial-gradient(ellipse at center,#40121b,#171018 55%,#0b0b10);
+}
+.hero h1{font-size:clamp(48px,10vw,90px);margin:0;color:var(--red)}
+.hero p{font-size:18px;color:var(--muted);max-width:600px;line-height:1.6}
+h2{font-size:30px}
+h2 span{color:var(--red)}
+.muted{color:var(--muted)}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:17px;
+}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ padding:21px;border-radius:14px;
+}
+.card h3{margin-top:0;font-size:21px}
+.price{font-size:27px;color:var(--gold);font-weight:bold;margin:15px 0}
+.btn{
+ border:0;background:var(--red);color:white;
+ border-radius:8px;padding:12px 17px;font-weight:bold;
+}
+.btn:hover{filter:brightness(1.2)}
+.btn.secondary{background:#343440}
+.btn.gold{background:var(--gold);color:#17120a}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.panel{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:14px;padding:22px;margin-top:16px;
+}
+input,select,textarea{
+ width:100%;background:#0c0c12;color:white;
+ border:1px solid var(--border);border-radius:8px;
+ padding:12px;margin:7px 0 16px;font-size:15px;
+}
+label{font-weight:bold;font-size:14px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid var(--border)}
+th{color:var(--gold)}
+.table-wrap{overflow-x:auto}
+.status{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#40341b;color:var(--gold);font-size:12px;font-weight:bold;
+}
+.status.delivered{background:#153d2b;color:#72e6a4}
+.status.demo{background:#3b2449;color:#e2a9ff}
+footer{
+ border-top:1px solid var(--border);padding:30px 5%;
+ text-align:center;color:var(--muted);
+}
+.hidden{display:none!important}
+.notice{border-left:3px solid var(--gold);padding:12px;background:#201b13;color:#e8d6a9;border-radius:5px;line-height:1.5}
+.small{font-size:13px;color:var(--muted);line-height:1.6}
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ nav button{padding:8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">SPWAN</div>
+ <nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('store')">Store</button>
+  <button onclick="showPage('rules')">Rules</button>
+  <button onclick="showPage('about')">About</button>
+  <button onclick="showPage('dashboard')">Owner Dashboard</button>
+ </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div id="home" class="page">
+ <div class="hero">
+  <h1>SPWAN</h1>
+  <h2>YOUR NEXT <span>ADVENTURE</span> STARTS HERE</h2>
+  <p>Welcome to SPWAN SMP! Join the community, build your world, meet players and make your own adventure.</p>
+  <button class="btn gold" onclick="showPage('store')">VISIT THE STORE</button>
+ </div>
+
+ <section>
+  <h2>Welcome to <span>SPWAN</span></h2>
+  <div class="grid">
+   <div class="card">
+    <h3>⚔️ Survival</h3>
+    <p class="muted">Explore, survive and build your own adventure.</p>
+   </div>
+   <div class="card">
+    <h3>🏆 Ranks</h3>
+    <p class="muted">Unlock special ranks and show off your status.</p>
+   </div>
+   <div class="card">
+    <h3>🎁 Kits & Crates</h3>
+    <p class="muted">Check out the SPWAN store for available items.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>Join <span>SPWAN</span></h2>
+  <p class="muted">Minecraft Bedrock Edition</p>
+  <p>Server address: <strong>ADD YOUR SERVER IP</strong></p>
+  <p>Port: <strong>ADD YOUR SERVER PORT</strong></p>
+  <p class="small">Replace these placeholders with your actual server connection details.</p>
+ </section>
+</div>
+
+<!-- STORE -->
+<div id="store" class="page hidden">
+ <h2>SPWAN <span>STORE</span></h2>
+ <p class="muted">One-time purchases. All prices in USD.</p>
+ <div class="notice">
+  This is the store preview. Real payment checkout has not been connected yet.
+ </div>
+ <div class="tabs">
+  <button class="tab active" onclick="showProducts('Ranks',this)">Ranks</button>
+  <button class="tab" onclick="showProducts('Kits',this)">Kits</button>
+  <button class="tab" onclick="showProducts('Crates',this)">Crates</button>
+  <button class="tab" onclick="showProducts('Coins',this)">SPWAN Coins</button>
+ </div>
+ <div id="products" class="grid"></div>
+
+ <section class="panel" id="purchase">
+  <h2>Purchase <span>Request</span></h2>
+  <p class="small">Demo requests help us test the order dashboard. They do not charge money or create a real paid order.</p>
+  <form id="purchaseForm">
+   <label>Minecraft username</label>
+   <input id="playerName" required maxlength="30" placeholder="Your Minecraft username">
+   <label>Selected item</label>
+   <input id="selectedProduct" readonly required>
+   <button class="btn" type="submit">Create DEMO Order</button>
+  </form>
+  <p id="purchaseMessage" class="small"></p>
+ </section>
+</div>
+
+<!-- RULES -->
+<div id="rules" class="page hidden">
+ <h2>SPWAN <span>RULES</span></h2>
+ <div class="panel">
+  <ol class="muted" style="line-height:2.2">
+   <li>Respect all players.</li>
+   <li>No cheating or hacking.</li>
+   <li>No harassment or bullying.</li>
+   <li>No exploiting server bugs.</li>
+   <li>No spam or advertising without permission.</li>
+   <li>Listen to staff members.</li>
+   <li>Do not steal or grief other players.</li>
+   <li>Have fun and play fairly!</li>
+  </ol>
+ </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page hidden">
+ <h2>ABOUT <span>SPWAN</span></h2>
+ <div class="panel">
+  <h3>Our Community</h3>
+  <p class="muted" style="line-height:1.8">
+   SPWAN is a Minecraft SMP community where players can explore,
+   build, compete and make memories together.
+  </p>
+  <h3>Social Media</h3>
+  <p class="muted">TikTok: @maylebkaleb</p>
+  <p class="small">Add your official social media links here.</p>
+ </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page hidden">
+ <h2>OWNER <span>DASHBOARD</span></h2>
+ <div class="notice">
+  DEVELOPMENT PREVIEW: This dashboard currently stores demo orders in this browser only. It is not a secure private owner dashboard yet.
+ </div>
+
+ <div class="grid" style="margin-top:20px">
+  <div class="card">
+   <p class="muted">Total Orders</p>
+   <h2 id="totalOrders">0</h2>
+  </div>
+  <div class="card">
+   <p class="muted">Pending Delivery</p>
+   <h2 id="pendingOrders">0</h2>
+  </div>
+  <div class="card">
+   <p class="muted">Delivered</p>
+   <h2 id="deliveredOrders">0</h2>
+  </div>
+  <div class="card">
+   <p class="muted">Demo Order Value</p>
+   <h2 id="revenue">$0.00</h2>
+  </div>
+ </div>
+
+ <section>
+  <h2>Purchase <span>Orders</span></h2>
+  <p class="small">Review the player's username and requested item. Real paid orders will be connected in a later backend update.</p>
+  <div class="table-wrap panel">
+   <table>
+    <thead>
+     <tr>
+      <th>Order</th>
+      <th>Player</th>
+      <th>Item</th>
+      <th>Price</th>
+      <th>Status</th>
+      <th>Action</th>
+     </tr>
+    </thead>
+    <tbody id="ordersTable"></tbody>
+   </table>
+  </div>
+ </section>
+ <section>
+  <button class="btn secondary" onclick="clearDemoOrders()">Clear Demo Orders</button>
+  <p class="small">This only clears sample orders stored in this browser.</p>
+ </section>
+</div>
+
+</main>
+
+<footer>
+ <div class="logo">SPWAN</div>
+ <p>Built for the SPWAN Minecraft community.</p>
+ <p>© 2026 SPWAN. All rights reserved.</p>
+</footer>
+
+<script>
+const catalog = {
+ Ranks:[
+  ["Member",0],
+  ["MVP",0.50],
+  ["VIP",1.00],
+  ["VIP+",1.50],
+  ["Legend",2.00],
+  ["OP",2.00],
+  ["Elite",3.00],
+  ["Mod",5.00],
+  ["Admin",5.00],
+  ["Owner",null]
+ ],
+ Kits:[
+  ["Starter Kit",0.99],
+  ["Diamond Kit",1.99],
+  ["OP Kit",3.99],
+  ["Treasure Kit",2.99],
+  ["PvP Kit",2.49],
+  ["Builder Kit",1.49]
+ ],
+ Crates:[
+  ["Common Crate",0.49],
+  ["Rare Crate",0.99],
+  ["Epic Crate",1.99],
+  ["Legendary Crate",3.99],
+  ["Mythic Crate",5.00]
+ ],
+ Coins:[
+  ["100 SPWAN Coins",0.99],
+  ["500 SPWAN Coins",3.99],
+  ["1000 SPWAN Coins",6.99],
+  ["2500 SPWAN Coins",14.99]
+ ]
+};
+
+let currentCategory="Ranks";
+let orders=JSON.parse(localStorage.getItem("spwan_demo_orders")||"[]");
+
+function saveOrders(){
+ localStorage.setItem("spwan_demo_orders",JSON.stringify(orders));
+ renderDashboard();
+}
+
+function showPage(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ if(page==="dashboard")renderDashboard();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showProducts(category,button){
+ currentCategory=category;
+ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+ button.classList.add("active");
+ renderProducts();
+}
+
+function renderProducts(){
+ const container=document.getElementById("products");
+ container.innerHTML="";
+ catalog[currentCategory].forEach(item=>{
+  const name=item[0],price=item[1];
+  const card=document.createElement("div");
+  card.className="card";
+  const title=document.createElement("h3");
+  title.textContent=name;
+  const amount=document.createElement("div");
+  amount.className="price";
+  amount.textContent=price===null?"Manual":price===0?"FREE":"$"+price.toFixed(2);
+  const desc=document.createElement("p");
+  desc.className="muted";
+  desc.textContent=price===null?"Special manual assignment.":price===0?"Available at no cost.":"One-time price";
+  const button=document.createElement("button");
+  button.className="btn";
+  button.textContent=price===null?"Contact Owner":price===0?"Select Free Rank":"Select Item";
+  button.disabled=price===null;
+  button.onclick=()=>selectProduct(name);
+  card.append(title,amount,desc,button);
+  container.appendChild(card);
+ });
+}
+
+function selectProduct(name){
+ document.getElementById("selectedProduct").value=name;
+ document.getElementById("purchase").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("purchaseForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const player=document.getElementById("playerName").value.trim();
+ const item=document.getElementById("selectedProduct").value;
+ if(!player||!item)return;
+ const allProducts=Object.values(catalog).flat();
+ const product=allProducts.find(p=>p[0]===item);
+ if(!product)return;
+ const order={
+  id:"DEMO-"+Date.now().toString().slice(-7),
+  player:player,
+  item:item,
+  price:product[1]||0,
+  status:"Pending delivery",
+  demo:true,
+  date:new Date().toISOString()
+ };
+ orders.unshift(order);
+ saveOrders();
+ document.getElementById("purchaseMessage").textContent=
+ "Demo order created! It is visible in the Owner Dashboard. No payment was taken.";
+ document.getElementById("purchaseForm").reset();
+});
+
+function renderDashboard(){
+ document.getElementById("totalOrders").textContent=orders.length;
+ document.getElementById("pendingOrders").textContent=
+ orders.filter(o=>o.status==="Pending delivery").length;
+ document.getElementById("deliveredOrders").textContent=
+ orders.filter(o=>o.status==="Delivered").length;
+ const total=orders.reduce((sum,o)=>sum+(Number(o.price)||0),0);
+ document.getElementById("revenue").textContent="$"+total.toFixed(2)+"*";
+ const table=document.getElementById("ordersTable");
+ table.innerHTML="";
+ if(!orders.length){
+  const row=document.createElement("tr");
+  const cell=document.createElement("td");
+  cell.colSpan=6;
+  cell.textContent="No orders yet.";
+  row.appendChild(cell);
+  table.appendChild(row);
+  return;
+ }
+ orders.forEach(order=>{
+  const row=document.createElement("tr");
+  const values=[
+   order.id,
+   order.player,
+   order.item,
+   "$"+Number(order.price).toFixed(2),
+   order.status
+  ];
+  values.forEach((value,index)=>{
+   const cell=document.createElement("td");
+   cell.textContent=value;
+   if(index===4){
+    const badge=document.createElement("span");
+    badge.className="status "+(order.status==="Delivered"?"delivered":"demo");
+    badge.textContent=value+(order.demo?" (DEMO)":"");
+    cell.textContent="";
+    cell.appendChild(badge);
+   }
+   row.appendChild(cell);
+  });
+  const action=document.createElement("td");
+  const btn=document.createElement("button");
+  btn.className="btn";
+  btn.textContent=order.status==="Delivered"?"Delivered":"Mark Delivered";
+  btn.disabled=order.status==="Delivered";
+  btn.onclick=()=>markDelivered(order.id);
+  action.appendChild(btn);
+  row.appendChild(action);
+  table.appendChild(row);
+ });
+}
+
+function markDelivered(id){
+ const order=orders.find(o=>o.id===id);
+ if(!order)return;
+ if(!confirm("Have you manually delivered "+order.item+" to "+order.player+"?"))return;
+ order.status="Delivered";
+ saveOrders();
+}
+
+function clearDemoOrders(){
+ if(!confirm("Delete all demo orders saved in this browser?"))return;
+ orders=orders.filter(o=>!o.demo);
+ saveOrders();
+}
+
+renderProducts();
+renderDashboard();
+</script>
+</body>
+</html>
