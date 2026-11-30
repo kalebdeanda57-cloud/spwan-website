@@ -557,6 +557,89 @@ function renderDashboard(){
  });
 }
 
+let spwanPlayers = JSON.parse(localStorage.getItem("spwan_players") || "[]");
+
+function savePlayers(){
+ localStorage.setItem("spwan_players",JSON.stringify(spwanPlayers));
+}
+
+function renderPlayers(){
+ const section=document.getElementById("playersSection");
+ if(!section)return;
+
+ section.innerHTML=`
+  <h2>👥 SPWAN Player Management</h2>
+  <input id="playerSearch" placeholder="Search players..." style="padding:12px;width:100%;margin-bottom:12px;">
+  <div style="display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap;">
+   <input id="newPlayerName" placeholder="Minecraft username" style="padding:12px;flex:1;">
+   <button class="btn" onclick="addSpwanPlayer()">Add Player</button>
+  </div>
+  <div id="playerList"></div>
+ `;
+
+ document.getElementById("playerSearch").addEventListener("input",displayPlayers);
+ displayPlayers();
+}
+
+function displayPlayers(){
+ const list=document.getElementById("playerList");
+ if(!list)return;
+
+ const search=(document.getElementById("playerSearch").value||"").toLowerCase();
+ const filtered=spwanPlayers.filter(p=>p.name.toLowerCase().includes(search));
+
+ if(!filtered.length){
+  list.textContent="No players found yet.";
+  return;
+ }
+
+ list.innerHTML="";
+
+ filtered.forEach(player=>{
+  const card=document.createElement("div");
+  card.style.cssText="padding:15px;margin:10px 0;border:1px solid #a52a2a;border-radius:10px;background:#171717;color:white;";
+
+  const name=document.createElement("strong");
+  name.textContent=player.name+" — "+player.rank;
+
+  const remove=document.createElement("button");
+  remove.className="btn";
+  remove.textContent="Remove";
+  remove.style.marginLeft="15px";
+  remove.onclick=()=>removeSpwanPlayer(player.id);
+
+  card.appendChild(name);
+  card.appendChild(remove);
+  list.appendChild(card);
+ });
+}
+
+function addSpwanPlayer(){
+ const input=document.getElementById("newPlayerName");
+ const name=input.value.trim();
+
+ if(!name)return alert("Enter a player username first!");
+ if(spwanPlayers.some(p=>p.name.toLowerCase()===name.toLowerCase())){
+  return alert("Player already exists!");
+ }
+
+ spwanPlayers.push({
+  id:Date.now().toString(),
+  name:name,
+  rank:"Member"
+ });
+
+ savePlayers();
+ renderPlayers();
+}
+
+function removeSpwanPlayer(id){
+ if(!confirm("Remove this player?"))return;
+ spwanPlayers=spwanPlayers.filter(p=>p.id!==id);
+ savePlayers();
+ renderPlayers();
+}
+
 function markDelivered(id){
  const order=orders.find(o=>o.id===id);
  if(!order)return;
